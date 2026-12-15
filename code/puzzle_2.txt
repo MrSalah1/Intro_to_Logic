@@ -1,0 +1,129 @@
+Logical Representation: First-Order Logic (FOL)
+
+Knowledge Base for Puzzle 2:
+
+FACTS
+# --- Family Facts ---
+
+# 1. Mahmoud is the father of Hassan and of Karim.
+
+Father(Mahmoud, Hassan)
+
+Father(Mahmoud, Karim)
+
+
+
+# 2. Hassan is the father of Ali, and Karim is the father of Sara.
+
+Father(Hassan, Ali)
+
+Father(Karim, Sara)
+
+
+
+# 3. Hassan is a brother of Karim.
+
+Brother(Hassan, Karim)
+
+
+
+# --- Robotics Club Facts ---
+
+# 6. Ali and Sara are club members.
+
+ClubMember(Ali)
+
+ClubMember(Sara)
+
+
+
+# 7. Ali works on the Drone, and Sara works on the Chatbot.
+
+WorksOn(Ali, Drone)
+
+WorksOn(Sara, Chatbot)
+
+
+
+# --- Registration Facts ---
+
+# 11. CS101 is a prerequisite of AI201. AI201 and MATH201 are prerequisites of AI311.
+
+Prerequisite(CS101, AI201)
+
+Prerequisite(AI201, AI311)
+
+Prerequisite(MATH201, AI311)
+
+
+
+# 12. Ali and Sara are students.
+
+Student(Ali)
+
+Student(Sara)
+
+
+
+# 13. Ali has passed AI201 and MATH201. Sara has passed AI201.
+
+Passed(Ali, AI201)
+
+Passed(Ali, MATH201)
+
+Passed(Sara, AI201)
+
+
+
+RULES
+# --- Family Rules ---
+
+# 4. If x is a brother of y, then y is a brother of x.
+
+Brother(x, y) ==> Brother(y, x)
+
+
+
+# 5. If x is a brother of y and y is the father of z, then x is the paternal uncle of z.
+
+Brother(x, y) & Father(y, z) ==> PaternalUncle(x, z)
+
+
+
+# --- Robotics Club Rules ---
+
+# 8. Anyone who works on the Chatbot knows Python.
+
+WorksOn(x, Chatbot) ==> Knows(x, Python)
+
+
+
+# 9. Anyone who works on the Drone knows C++.
+
+WorksOn(x, Drone) ==> Knows(x, Cpp)
+
+
+
+# 10. The paternal uncle of any club member is a sponsor of the club.
+
+PaternalUncle(x, y) & ClubMember(y) ==> Sponsor(x)
+
+
+
+# --- Registration Rules ---
+
+# 14. If a student has passed a course, then the student has passed every prerequisite of that course.
+
+Student(s) & Passed(s, c) & Prerequisite(p, c) ==> Passed(s, p)
+
+
+
+# 15. A student who has passed AI201 and MATH201 can register for AI311.
+
+Student(s) & Passed(s, AI201) & Passed(s, MATH201) ==> CanRegister(s, AI311)
+
+
+
+# 16. Every student who can register for AI311 is eligible for academic advising.
+
+Student(s) & CanRegister(s, AI311) ==> EligibleForAdvising(s)
