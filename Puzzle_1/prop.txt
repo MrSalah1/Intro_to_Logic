@@ -60,11 +60,12 @@ RULES :
 (¬Y ∨ ¬KY)
 (¬L ∨ ¬KL)
 (¬N ∨ ¬KN)
-(¬KO ∨ S ∨ O) ∧ (KO ∨ (¬S ∧ ¬O))
+(¬KO ∨ S ∨ O) ∧ (KO ∨ ¬S) ∧ (KO ∨ ¬O)
 (¬KS ∨ ¬N) ∧ (KS ∨ N)
 (¬KY ∨ KO) ∧ (KY ∨ ¬KO)
-(¬KL ∨ L ∨ KS) ∧ (KL ∨ (¬L ∧ ¬KS))
-(¬KN ∨ ¬KY ∨ ¬KL) ∧ (KN ∨ (KY ∧ KL))
+(¬KL ∨ L ∨ KS) ∧ (KL ∨ ¬L) ∧ (KL ∨ ¬KS)
+(¬KN ∨ ¬KY ∨ ¬KL) ∧ (KN ∨ KY) ∧ (KN ∨ KL)
+
 FACTS :
 (¬KO ∨ S ∨ O)
 (KO ∨ ¬S)
