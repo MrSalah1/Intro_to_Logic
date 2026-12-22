@@ -60,7 +60,11 @@ RULES :
 (¬Y ∨ ¬KY)
 (¬L ∨ ¬KL)
 (¬N ∨ ¬KN)
-
+(¬KO ∨ S ∨ O) ∧ (KO ∨ (¬S ∧ ¬O))
+(¬KS ∨ ¬N) ∧ (KS ∨ N)
+(¬KY ∨ KO) ∧ (KY ∨ ¬KO)
+(¬KL ∨ L ∨ KS) ∧ (KL ∨ (¬L ∧ ¬KS))
+(¬KN ∨ ¬KY ∨ ¬KL) ∧ (KN ∨ (KY ∧ KL))
 FACTS :
 (¬KO ∨ S ∨ O)
 (KO ∨ ¬S)
