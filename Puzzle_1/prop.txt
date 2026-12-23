@@ -1,8 +1,4 @@
-PROPOSITIONAL LOGIC
-
-RULES :
-
-# Rule 1: [DEFINITIONS]
+[DEFINITIONS]
 O = Omar ate the cake
 S = Salma ate the cake
 Y = Youssef ate the cake
@@ -14,6 +10,14 @@ KS = Salma is a Knight (¬KS = Salma is a Knave)
 KY = Youssef is a Knight (¬KY = Youssef is a Knave)
 KL = Laila is a Knight (¬KL = Laila is a Knave)
 KN = Nour is a Knight (¬KN = Nour is a Knave)
+
+PROPOSITIONAL LOGIC
+
+RULES :
+
+# Rule 1: 
+
+(KO ∨ ¬KO) ∧ (KS ∨ ¬KS) ∧ (KY ∨ ¬KY) ∧ (KL ∨ ¬KL) ∧ (KN ∨ ¬KN)
 
 # Rule 2: Exactly one person ate the cake
 (O ∨ S ∨ Y ∨ L ∨ N) ∧ (¬O ∨ ¬S) ∧ (¬O ∨ ¬Y) ∧ (¬O ∨ ¬L) ∧ (¬O ∨ ¬N) ∧ (¬S ∨ ¬Y) ∧ (¬S ∨ ¬L) ∧ (¬S ∨ ¬N) ∧ (¬Y ∨ ¬L) ∧ (¬Y ∨ ¬N) ∧ (¬L ∨ ¬N)
@@ -60,6 +64,11 @@ RULES :
 (¬Y ∨ ¬KY)
 (¬L ∨ ¬KL)
 (¬N ∨ ¬KN)
+(¬KO ∨ S ∨ O) ∧ (KO ∨ ¬S) ∧ (KO ∨ ¬O)
+(¬KS ∨ ¬N) ∧ (KS ∨ N)
+(¬KY ∨ KO) ∧ (KY ∨ ¬KO)
+(¬KL ∨ L ∨ KS) ∧ (KL ∨ ¬L) ∧ (KL ∨ ¬KS)
+(¬KN ∨ ¬KY ∨ ¬KL) ∧ (KN ∨ KY) ∧ (KN ∨ KL)
 
 FACTS :
 (¬KO ∨ S ∨ O)
